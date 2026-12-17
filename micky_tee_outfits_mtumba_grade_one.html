@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MICKY TEE OUTFITS — Mtumba Grade One Boutique | Dar es Salaam</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (Editorial & Crisp) + Space Grotesk (Modern Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#040914',
+              900: '#060E1F',
+              850: '#081329',
+              800: '#0B1936',
+              700: '#11264D',
+              600: '#1A3668',
+            },
+            emeraldcore: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+              700: '#047857',
+            },
+            cyanedge: {
+              400: '#38BDF8',
+              500: '#0EA5E9',
+            }
+          },
+          boxShadow: {
+            'emerald-glow': '0 10px 35px -5px rgba(16, 185, 129, 0.35)',
+            'navy-card': '0 20px 45px -15px rgba(4, 9, 20, 0.65)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       CUSTOM CSS — PREMIUM ANIMATIONS, TRANSITIONS & ZERO-GOLD PALETTE
+       Palette: Deep Navy (#060E1F / #0B1936 / #11264D) + Emerald (#10B981 / #059669)
+       ===================================================================== */
+    :root {
+      --ease-buttery: cubic-bezier(0.22, 1, 0.36, 1);
+      --navy-deep: #060E1F;
+      --navy-mid: #0B1936;
+      --navy-soft: #11264D;
+      --emerald-main: #10B981;
+      --emerald-deep: #059669;
+    }
+
+    body {
+      overflow-x: hidden;
+      transition: background-color 0.45s var(--ease-buttery), color 0.45s var(--ease-buttery);
+    }
+
+    /* Ambient deep-navy + emerald radial background glow */
+    .dark .hero-mesh {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(16, 185, 129, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(14, 165, 233, 0.14) 0%, transparent 38%),
+        radial-gradient(circle at 50% 85%, rgba(5, 150, 105, 0.12) 0%, transparent 48%),
+        linear-gradient(160deg, #060E1F 0%, #0B1936 55%, #060E1F 100%);
+    }
+
+    html:not(.dark) .hero-mesh {
+      background:
+        radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(14, 165, 233, 0.14) 0%, transparent 40%),
+        linear-gradient(160deg, #F0F6FC 0%, #E6F4F1 55%, #F8FAFC 100%);
+    }
+
+    /* Glassmorphism panels */
+    .glass-dark {
+      background: rgba(11, 25, 54, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(52, 211, 153, 0.16);
+    }
+
+    .glass-light {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(11, 25, 54, 0.08);
+    }
+
+    /* ---------- 1. TAILORED SUIT PRELOADER ---------- */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: all;
+      transition: opacity 0.6s var(--ease-buttery), visibility 0.6s var(--ease-buttery);
+    }
+
+    #preloader.preloader-done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-left,
+    .curtain-right {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(160deg, #040914 0%, #0B1936 60%, #061D24 100%);
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .curtain-left { left: 0; }
+    .curtain-right { right: 0; }
+
+    #preloader.curtains-open .curtain-left {
+      transform: translateX(-100%);
+    }
+    #preloader.curtains-open .curtain-right {
+      transform: translateX(100%);
+    }
+
+    .preloader-stage {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.4s ease, transform 0.45s var(--ease-buttery);
+    }
+    #preloader.curtains-open .preloader-stage {
+      opacity: 0;
+      transform: scale(0.92) translateY(-16px);
+    }
+
+    /* SVG Suit Drawing Animation */
+    .suit-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      animation: drawSuit 1.15s var(--ease-buttery) forwards;
+    }
+    .suit-path-delay {
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      animation: drawSuit 1s 0.22s var(--ease-buttery) forwards;
+    }
+    @keyframes drawSuit {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .suit-float {
+      animation: suitFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes suitFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-7px) scale(1.02); }
+    }
+
+    .orbit-item {
+      animation: orbitDrift 3s ease-in-out infinite;
+    }
+    .orbit-item-2 {
+      animation: orbitDrift 3.4s 0.4s ease-in-out infinite reverse;
+    }
+    @keyframes orbitDrift {
+      0%, 100% { transform: translateY(0) rotate(-3deg); opacity: 0.72; }
+      50% { transform: translateY(-12px) rotate(4deg); opacity: 1; }
+    }
+
+    /* ---------- 2. SCROLL REVEAL ANIMATIONS ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s var(--ease-buttery), transform 0.75s var(--ease-buttery);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-32px);
+      transition: opacity 0.75s var(--ease-buttery), transform 0.75s var(--ease-buttery);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(32px);
+      transition: opacity 0.75s var(--ease-buttery), transform 0.75s var(--ease-buttery);
+    }
+    .reveal-scale {
+      opacity: 0;
+      transform: scale(0.94);
+      transition: opacity 0.7s var(--ease-buttery), transform 0.7s var(--ease-buttery);
+    }
+    .is-visible {
+      opacity: 1 !important;
+      transform: translate(0, 0) scale(1) !important;
+    }
+
+    /* ---------- 3. HERO FLOATING STACK & SHIMMER ---------- */
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .float-slow-delay {
+      animation: floatSlow 7s 1.2s ease-in-out infinite;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-11px); }
+    }
+
+    /* Gradient Text (Navy/Emerald/Cyan — Zero Gold) */
+    .text-gradient-brand {
+      background: linear-gradient(120deg, #34D399 0%, #10B981 45%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    html:not(.dark) .text-gradient-brand {
+      background: linear-gradient(120deg, #047857 0%, #059669 50%, #0B1936 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Magnetic-feel Button Transition */
+    .btn-magnetic {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s var(--ease-buttery), box-shadow 0.28s var(--ease-buttery);
+    }
+    .btn-magnetic:hover {
+      transform: translateY(-2px) scale(1.015);
+    }
+    .btn-magnetic:active {
+      transform: translateY(0px) scale(0.985);
+    }
+
+    /* Authentic Social Brand Colors */
+    .btn-whatsapp {
+      background: #25D366;
+      color: #041E11;
+      box-shadow: 0 8px 24px -6px rgba(37, 211, 102, 0.5);
+    }
+    .btn-whatsapp:hover {
+      background: #20BD5A;
+      box-shadow: 0 12px 28px -6px rgba(37, 211, 102, 0.65);
+    }
+    .btn-tiktok {
+      background: #0B0F17;
+      color: #FFFFFF;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      box-shadow: -2px 0 0 rgba(37, 244, 238, 0.6), 2px 0 0 rgba(254, 44, 85, 0.55);
+    }
+    .btn-instagram {
+      background: linear-gradient(135deg, #F58529 0%, #DD2A7B 50%, #8134AF 82%, #515BD4 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 24px -6px rgba(221, 42, 123, 0.45);
+    }
+    .btn-x {
+      background: #0F1419;
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    /* Product Card Image Smooth Zoom */
+    .product-card {
+      transition: transform 0.4s var(--ease-buttery), box-shadow 0.4s var(--ease-buttery), border-color 0.4s var(--ease-buttery);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+    }
+    .product-card img {
+      transition: transform 0.65s var(--ease-buttery);
+    }
+    .product-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #060E1F; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #10B981, #11264D); border-radius: 999px; }
+
+    /* Hide scrollbar for horizontal category strip */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-900 dark:text-slate-100 antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- =====================================================================
+       FAST TAILORED-SUIT LOADING PRELOADER (~1.6s)
+       ===================================================================== -->
+  <div id="preloader" aria-label="Loading Micky Tee Outfits">
+    <div class="curtain-left"></div>
+    <div class="curtain-right"></div>
+
+    <div class="preloader-stage px-6 text-center">
+      <!-- Floating minimalist apparel icons flanking the central suit -->
+      <div class="relative flex items-center justify-center w-64 h-44 mb-4">
+        <!-- Left floating shirt -->
+        <svg class="orbit-item absolute left-0 top-4 w-9 h-9 text-emerald-400/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+        </svg>
+
+        <!-- Bottom-left hanger -->
+        <svg class="orbit-item-2 absolute left-4 bottom-2 w-8 h-8 text-cyanedge-400/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 6a2 2 0 1 0-2-2"/><path d="M12 6v2l9 7a1 1 0 0 1-.6 1.8H3.6A1 1 0 0 1 3 15l9-7"/>
+        </svg>
+
+        <!-- PROMINENT CENTRAL BESPOKE SUIT JACKET SVG -->
+        <svg class="suit-float w-32 h-32 text-emerald-400 drop-shadow-[0_0_24px_rgba(16,185,129,0.45)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer blazer silhouette -->
+          <path class="suit-path" d="M36 18L18 32L12 78L28 82L34 52V104H86V52L92 82L108 78L102 32L84 18L60 30L36 18Z" stroke="url(#suitGrad)" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="rgba(16,185,129,0.08)"/>
+          <!-- Tailored lapels -->
+          <path class="suit-path-delay" d="M36 18L50 56L60 44L70 56L84 18" stroke="#F8FAFC" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <!-- Shirt collar & crisp tie -->
+          <path class="suit-path-delay" d="M60 44L55 58L60 76L65 58L60 44Z" fill="url(#suitGrad)" stroke="#34D399" stroke-width="1.2"/>
+          <!-- Buttons -->
+          <circle cx="60" cy="84" r="2.2" fill="#34D399"/>
+          <circle cx="60" cy="94" r="2.2" fill="#38BDF8"/>
+          <defs>
+            <linearGradient id="suitGrad" x1="12" y1="18" x2="108" y2="104" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#34D399"/>
+              <stop offset="0.55" stop-color="#10B981"/>
+              <stop offset="1" stop-color="#38BDF8"/>
+            </linearGradient>
+          </defs>
+        </svg>
+
+        <!-- Right floating dress silhouette -->
+        <svg class="orbit-item-2 absolute right-0 top-5 w-9 h-9 text-emerald-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3h8l-1.5 6L19 21H5l4.5-12L8 3z"/>
+          <path d="M9.5 9h5"/>
+        </svg>
+
+        <!-- Bottom-right star spark -->
+        <svg class="orbit-item absolute right-5 bottom-3 w-7 h-7 text-cyanedge-400/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3 1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1z"/>
+        </svg>
+      </div>
+
+      <p class="font-display text-xl sm:text-2xl font-bold tracking-[0.22em] text-white uppercase">Micky Tee</p>
+      <p class="text-[11px] tracking-[0.35em] text-emerald-400 uppercase mt-1 mb-5">Outfits • Mtumba Grade One</p>
+
+      <!-- Progress bar -->
+      <div class="w-56 h-1.5 bg-white/10 rounded-full overflow-hidden">
+        <div id="preloader-bar" class="h-full w-0 rounded-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyanedge-400 transition-all duration-150"></div>
+      </div>
+      <span id="preloader-percent" class="mt-2.5 text-xs font-mono tracking-widest text-slate-300">0%</span>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STICKY GLASSMORPHIC NAVIGATION BAR
+       (All internal links open cleanly in the SAME browser tab)
+       ===================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+      <nav class="glass-light dark:glass-dark rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-lg transition-all duration-300">
+        <!-- Brand Emblem & Monogram -->
+        <a href="#home" class="flex items-center gap-3 group shrink-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-navy-700 to-emerald-600 flex items-center justify-center shadow-emerald-glow group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 4 4 7l2 13h12l2-13-3-3-5 4-5-4Z"/>
+              <path d="m12 8-1.5 5L12 17l1.5-4L12 8Z" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-base sm:text-lg tracking-wide block text-navy-900 dark:text-white">MICKY TEE</span>
+            <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-emerald-600 dark:text-emerald-400 block">Mtumba Grade One</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (Same-tab smooth anchors) -->
+        <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700 dark:text-slate-200">
+          <a href="#home" data-i18n="nav_home" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Home</a>
+          <a href="#collections" data-i18n="nav_collections" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Collections</a>
+          <a href="#grade-guide" data-i18n="nav_guide" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Grade One Guide</a>
+          <a href="#lookbook" data-i18n="nav_lookbook" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Lookbook</a>
+          <a href="#connect" data-i18n="nav_contact" class="hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors">Contact</a>
+        </div>
+
+        <!-- Right Controls: Language Toggle, Dark/Light Toggle, Bag Counter, Mobile Menu -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <!-- EN / SW Language Toggle -->
+          <button id="lang-toggle" type="button" title="Switch Language / Badili Lugha" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500 hover:text-white transition-all">
+            EN
+          </button>
+
+          <!-- Dark / Light Mode Toggle -->
+          <button id="theme-toggle" type="button" aria-label="Toggle Theme" class="p-2 rounded-xl bg-slate-200/70 dark:bg-navy-700/80 text-navy-900 dark:text-emerald-300 hover:scale-105 transition-all">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+            </svg>
+          </button>
+
+          <!-- Shopping Bag Button -->
+          <button id="bag-open-btn" type="button" class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl bg-navy-800 dark:bg-emerald-600 text-white text-xs sm:text-sm font-semibold hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-all shadow-md">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+            <span class="hidden sm:inline" data-i18n="nav_bag">Bag</span>
+            <span id="bag-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1 text-[11px] font-bold rounded-full bg-emerald-400 text-navy-950">0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" type="button" aria-label="Open Menu" class="lg:hidden p-2 rounded-xl bg-slate-200/70 dark:bg-navy-700/80 text-navy-900 dark:text-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Collapsible Menu -->
+      <div id="mobile-menu" class="hidden lg:hidden mt-2 glass-light dark:glass-dark rounded-2xl p-4 shadow-xl space-y-2 text-sm font-semibold">
+        <a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-emerald-500/15" data-i18n="nav_home">Home</a>
+        <a href="#collections" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-emerald-500/15" data-i18n="nav_collections">Collections</a>
+        <a href="#grade-guide" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-emerald-500/15" data-i18n="nav_guide">Grade One Guide</a>
+        <a href="#lookbook" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-emerald-500/15" data-i18n="nav_lookbook">Lookbook</a>
+        <a href="#connect" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-emerald-500/15" data-i18n="nav_contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION — SHOWSTOPPING EDITORIAL LAYOUT
+       ===================================================================== -->
+  <section id="home" class="hero-mesh relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden">
+    <!-- Subtle decorative grid overlay -->
+    <div class="pointer-events-none absolute inset-0 opacity-[0.04] dark:opacity-[0.08]" style="background-image: linear-gradient(to right, #10B981 1px, transparent 1px), linear-gradient(to bottom, #10B981 1px, transparent 1px); background-size: 48px 48px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+        <!-- Left Editorial Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left reveal-left">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-bold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">Grade One Mtumba • Dar es Salaam</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight text-navy-900 dark:text-white">
+            <span data-i18n="hero_title_1">Micky Tee Outfits</span><br />
+            <span class="text-gradient-brand" data-i18n="hero_title_2">Sharp. Authentic. Grade One.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-xl mx-auto lg:mx-0 leading-relaxed" data-i18n="hero_desc">
+            Handpicked, freshly steamed thrift luxury—tailored suits, crisp shirts, clean tees, and standout dresses curated in Dar es Salaam for people who dress with presence.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#collections" class="btn-magnetic w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-navy-800 via-navy-700 to-emerald-600 dark:from-emerald-500 dark:to-cyanedge-500 text-white font-bold text-sm tracking-wide shadow-emerald-glow text-center">
+              <span data-i18n="hero_cta_explore">Explore Collection</span> →
+            </a>
+            <button type="button" onclick="openDirectWhatsApp('Hello Micky Tee Outfits! I want to check the latest Grade One stock.')" class="btn-magnetic btn-whatsapp w-full sm:w-auto px-7 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.02c-.24.68-1.42 1.31-1.95 1.38-.51.07-1.15.1-1.86-.12-.43-.14-.98-.32-1.69-.62-2.97-1.28-4.91-4.28-5.06-4.48-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.6-.37.8-.37h.58c.19 0 .44-.07.69.53.24.6.83 2.04.9 2.19.07.15.12.33.02.53-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.6.17.3.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.38 1.47.3.15.47.12.64-.07.17-.2.74-.86.94-1.15.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+              <span data-i18n="hero_cta_wa">Order on WhatsApp</span>
+            </button>
+          </div>
+
+          <!-- Quick Trust Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0 border-t border-slate-300/60 dark:border-white/10">
+            <div>
+              <p class="font-display text-2xl font-bold text-navy-900 dark:text-white">100%</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="stat_1">Grade One Picked</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-bold text-emerald-600 dark:text-emerald-400">24h</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="stat_2">Dar Fast Delivery</p>
+            </div>
+            <div>
+              <p class="font-display text-2xl font-bold text-navy-900 dark:text-white">9.5/10</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="stat_3">Avg. Condition</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Animated Fashion Showcase Stack -->
+        <div class="lg:col-span-6 relative h-[420px] sm:h-[480px] flex items-center justify-center reveal-right">
+          <!-- Main Featured Suit Image -->
+          <div class="float-slow relative w-64 sm:w-72 h-[370px] sm:h-[420px] rounded-3xl overflow-hidden border-2 border-emerald-400/40 shadow-navy-card z-20">
+            <img src="https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=900&q=85"
+                 alt="Tailored Navy Blazer Grade One"
+                 class="w-full h-full object-cover" loading="eager" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-navy-950/95 via-navy-950/50 to-transparent">
+              <span class="inline-block px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-emerald-500 text-navy-950 mb-1">Grade One • 10/10</span>
+              <p class="text-white font-display font-bold text-base">Bespoke Navy Suit</p>
+              <p class="text-emerald-300 text-xs font-semibold">TSh 85,000</p>
+            </div>
+          </div>
+
+          <!-- Top-Left Floating Dress Card -->
+          <div class="float-slow-delay hidden sm:block absolute left-2 top-6 w-40 h-52 rounded-2xl overflow-hidden border border-white/20 shadow-xl z-10 -rotate-6">
+            <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+                 alt="Emerald Evening Dress"
+                 class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Bottom-Right Floating Streetwear Shirt Card -->
+          <div class="float-slow hidden sm:block absolute right-2 bottom-4 w-44 h-52 rounded-2xl overflow-hidden border border-emerald-400/30 shadow-xl z-30 rotate-6">
+            <img src="https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80"
+                 alt="Crisp Oxford Shirts"
+                 class="w-full h-full object-cover" />
+          </div>
+
+          <!-- Floating Glass Pill -->
+          <div class="absolute -bottom-2 left-6 sm:left-16 glass-light dark:glass-dark px-4 py-2.5 rounded-2xl shadow-lg z-40 flex items-center gap-2.5">
+            <span class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-500 flex items-center justify-center font-bold text-sm">✓</span>
+            <div class="leading-tight">
+              <p class="text-xs font-bold text-navy-900 dark:text-white">Freshly Steamed</p>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Ready to wear straight away</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       LIVE FILTERABLE CATALOG & CATEGORIES SECTION
+       ===================================================================== -->
+  <section id="collections" class="py-20 bg-white dark:bg-navy-950/60 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <p class="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-2" data-i18n="cat_eyebrow">Handpicked Stock</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white" data-i18n="cat_title">Shop Grade One Arrivals</h2>
+        </div>
+
+        <!-- Live Search & Sort Controls -->
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 w-full md:w-auto">
+          <div class="relative flex-1 sm:w-64">
+            <svg class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="search-input" type="text" placeholder="Search suits, shirts, dresses..."
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl text-sm bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-all" />
+          </div>
+
+          <select id="sort-select" class="px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-100 dark:bg-navy-800 border border-slate-200 dark:border-emerald-500/20 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Animated Category Filter Strip -->
+      <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-4 mb-8 reveal">
+        <!-- Populated dynamically by JavaScript from STORE_CONFIG.categories -->
+      </div>
+
+      <!-- Product Grid -->
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <!-- Populated dynamically by JavaScript from PRODUCTS -->
+      </div>
+
+      <!-- Empty Search State -->
+      <div id="empty-state" class="hidden text-center py-16">
+        <p class="text-lg font-display font-bold text-slate-600 dark:text-slate-300 mb-2">No items matched your search.</p>
+        <button type="button" onclick="resetFilters()" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500 transition-all">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       WHY MTUMBA GRADE ONE? FEATURE SECTION
+       ===================================================================== -->
+  <section id="grade-guide" class="py-20 hero-mesh">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <p class="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">The Micky Tee Standard</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white mb-4">Why Mtumba Grade One?</h2>
+        <p class="text-slate-600 dark:text-slate-300">Every single piece passes strict inspection for fabric crispness, clean collars, intact stitching, and true designer craftsmanship before hitting your screen.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Feature 1 -->
+        <div class="reveal glass-light dark:glass-dark p-6 rounded-3xl hover:border-emerald-400/50 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-navy-900 dark:text-white">Handpicked Quality</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Zero faded collars, zero loose seams. Strictly mint 9/10 to 10/10 selected pieces.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="reveal glass-light dark:glass-dark p-6 rounded-3xl hover:border-emerald-400/50 transition-all" style="transition-delay: 80ms;">
+          <div class="w-12 h-12 rounded-2xl bg-cyanedge-500/15 text-cyanedge-500 dark:text-cyanedge-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-navy-900 dark:text-white">Authentic Finds</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">One-of-a-kind European and US bales featuring timeless cuts and standout fabrics.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="reveal glass-light dark:glass-dark p-6 rounded-3xl hover:border-emerald-400/50 transition-all" style="transition-delay: 160ms;">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M7 12V7a5 5 0 0 1 10 0v5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-navy-900 dark:text-white">Freshly Steamed</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Cleaned, steamed, and crisp-packed so you can wear it straight out of the bag.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="reveal glass-light dark:glass-dark p-6 rounded-3xl hover:border-emerald-400/50 transition-all" style="transition-delay: 240ms;">
+          <div class="w-12 h-12 rounded-2xl bg-cyanedge-500/15 text-cyanedge-500 dark:text-cyanedge-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-navy-900 dark:text-white">Fast Dar Delivery</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">Same-day boda drop across Dar es Salaam & reliable parcels upcountry across Tanzania.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       LOOKBOOK & REVIEWS STRIP
+       ===================================================================== -->
+  <section id="lookbook" class="py-20 bg-white dark:bg-navy-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <p class="text-xs font-bold tracking-[0.25em] uppercase text-emerald-600 dark:text-emerald-400 mb-2">Style Showcase</p>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-navy-900 dark:text-white">The Dar Lookbook</h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16 reveal-scale">
+        <div class="aspect-[3/4] rounded-3xl overflow-hidden group relative">
+          <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80" alt="Executive Navy Suit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent flex items-end p-4"><span class="text-white text-sm font-bold">Executive Tailoring</span></div>
+        </div>
+        <div class="aspect-[3/4] rounded-3xl overflow-hidden group relative">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" alt="Bold Street Style" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent flex items-end p-4"><span class="text-white text-sm font-bold">Streetwear Energy</span></div>
+        </div>
+        <div class="aspect-[3/4] rounded-3xl overflow-hidden group relative">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80" alt="Outerwear Jackets" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent flex items-end p-4"><span class="text-white text-sm font-bold">Clean Outerwear</span></div>
+        </div>
+        <div class="aspect-[3/4] rounded-3xl overflow-hidden group relative">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Elegant Dresses" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy"/>
+          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-transparent to-transparent flex items-end p-4"><span class="text-white text-sm font-bold">Weekend Editorial</span></div>
+        </div>
+      </div>
+
+      <!-- Reviews Row -->
+      <div class="grid md:grid-cols-3 gap-6 reveal">
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-emerald-500/15">
+          <p class="text-emerald-500 text-sm font-bold mb-2">★★★★★ 10/10</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">"Picked up a navy blazer and two crisp shirts—zero flaws, steamed clean, and delivered to UDSM in under 2 hours."</p>
+          <p class="font-display font-bold text-sm text-navy-900 dark:text-white">— Kelvin M., Dar es Salaam</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-emerald-500/15">
+          <p class="text-emerald-500 text-sm font-bold mb-2">★★★★★ 10/10</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">"Best mtumba grade one curation in town. Every dress looks straight off a boutique rack."</p>
+          <p class="font-display font-bold text-sm text-navy-900 dark:text-white">— Neema J., Sinza</p>
+        </div>
+        <div class="p-6 rounded-3xl bg-slate-50 dark:bg-navy-800/70 border border-slate-200 dark:border-emerald-500/15">
+          <p class="text-emerald-500 text-sm font-bold mb-2">★★★★★ 10/10</p>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mb-4">"Ordered on WhatsApp with one click and the fit was exact. Micky Tee never misses."</p>
+          <p class="font-display font-bold text-sm text-navy-900 dark:text-white">— Brian K., Mikocheni</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONNECT, AUTHENTIC SOCIAL HUB & FOOTER
+       ===================================================================== -->
+  <footer id="connect" class="bg-navy-950 text-slate-300 pt-16 pb-10 border-t border-emerald-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+
+        <!-- Brand & Location -->
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyanedge-500 flex items-center justify-center">
+              <svg class="w-6 h-6 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4 4 7l2 13h12l2-13-3-3-5 4-5-4Z"/></svg>
+            </div>
+            <div>
+              <p class="font-display font-bold text-white text-lg tracking-wide">MICKY TEE OUTFITS</p>
+              <p class="text-[11px] uppercase tracking-[0.25em] text-emerald-400">Mtumba Grade One</p>
+            </div>
+          </div>
+          <p class="text-sm text-slate-400 max-w-sm leading-relaxed">
+            Dar es Salaam's premier destination for crisp, handpicked Grade One thrifted suits, shirts, tees, dresses, and outerwear.
+          </p>
+          <p class="text-xs text-slate-400">📍 Dar es Salaam, Tanzania • Mon–Sat: 08:30 – 20:00</p>
+        </div>
+
+        <!-- Quick Links (Same tab) -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#home" class="hover:text-emerald-400 transition-colors">Home</a></li>
+            <li><a href="#collections" class="hover:text-emerald-400 transition-colors">Shop Collections</a></li>
+            <li><a href="#grade-guide" class="hover:text-emerald-400 transition-colors">Grade One Guide</a></li>
+            <li><a href="#lookbook" class="hover:text-emerald-400 transition-colors">Lookbook</a></li>
+          </ul>
+        </div>
+
+        <!-- Authentic Branded Social Hub -->
+        <div class="md:col-span-4 space-y-4">
+          <h4 class="font-display font-bold text-white text-sm uppercase tracking-wider">Connect With Us</h4>
+          <div class="grid grid-cols-2 gap-3">
+            <!-- WhatsApp Green -->
+            <button type="button" onclick="openDirectWhatsApp('Hello Micky Tee Outfits!')" class="btn-magnetic btn-whatsapp px-4 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+              WhatsApp
+            </button>
+            <!-- TikTok Signature -->
+            <a id="social-tiktok" href="#connect" class="btn-magnetic btn-tiktok px-4 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              TikTok
+            </a>
+            <!-- Instagram Gradient -->
+            <a id="social-ig" href="#connect" class="btn-magnetic btn-instagram px-4 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+              Instagram
+            </a>
+            <!-- X (Twitter) Sleek -->
+            <a id="social-x" href="#connect" class="btn-magnetic btn-x px-4 py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              Follow on X
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>© <span id="year"></span> MICKY TEE OUTFITS MTUMBA GRADE ONE. All rights reserved.</p>
+        <p>Crafted cleanly as a reusable storefront template.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       QUICK VIEW PRODUCT MODAL
+       ===================================================================== -->
+  <div id="quick-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+    <div class="glass-light dark:glass-dark bg-white dark:bg-navy-900 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 border border-emerald-500/30 animate-[fadeIn_0.25s_ease]">
+      <div class="relative aspect-square sm:aspect-auto bg-navy-950">
+        <img id="modal-img" src="" alt="" class="w-full h-full object-cover" />
+        <span id="modal-condition" class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500 text-navy-950"></span>
+      </div>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <p id="modal-category" class="text-[11px] font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400"></p>
+            <button type="button" onclick="closeQuickModal()" class="p-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-navy-700 text-slate-500">✕</button>
+          </div>
+          <h3 id="modal-title" class="font-display font-bold text-2xl text-navy-900 dark:text-white mt-1"></h3>
+          <p id="modal-price" class="font-display font-bold text-xl text-emerald-600 dark:text-emerald-400 mt-1"></p>
+          <p id="modal-desc" class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed"></p>
+          <div class="flex items-center gap-2 mt-4">
+            <span class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold">Size: <strong id="modal-size"></strong></span>
+            <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Grade One</span>
+          </div>
+        </div>
+        <div class="space-y-2.5 pt-2">
+          <button id="modal-add-btn" type="button" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-all">Add to Bag</button>
+          <button id="modal-wa-btn" type="button" class="btn-whatsapp w-full py-3 rounded-xl font-bold text-sm transition-all">Inquire on WhatsApp</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SLIDE-OUT SHOPPING BAG / WHATSAPP ORDER DRAWER
+       ===================================================================== -->
+  <div id="bag-overlay" class="fixed inset-0 z-[110] hidden bg-navy-950/65 backdrop-blur-xs"></div>
+  <aside id="bag-drawer" class="fixed top-0 right-0 bottom-0 z-[120] w-full max-w-md bg-white dark:bg-navy-900 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col border-l border-emerald-500/20">
+    <div class="p-5 border-b border-slate-200 dark:border-white/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-display font-bold text-lg text-navy-900 dark:text-white">Your Bag</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Ready to send cleanly via WhatsApp</p>
+      </div>
+      <button id="bag-close-btn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-navy-800">✕</button>
+    </div>
+
+    <div id="bag-items" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- Dynamic Cart Items -->
+    </div>
+
+    <div class="p-5 border-t border-slate-200 dark:border-white/10 space-y-3 bg-slate-50 dark:bg-navy-950/60">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-500 dark:text-slate-400 font-medium">Subtotal</span>
+        <span id="bag-subtotal" class="font-display font-bold text-lg text-navy-900 dark:text-white">TSh 0</span>
+      </div>
+      <button id="send-bag-wa" type="button" class="btn-magnetic btn-whatsapp w-full py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+        Send Full Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[150] px-5 py-3 rounded-2xl bg-navy-900 dark:bg-emerald-500 text-white dark:text-navy-950 font-bold text-sm shadow-2xl opacity-0 pointer-events-none transition-all duration-300 translate-y-4"></div>
+
+  <!-- =====================================================================
+       EASY-TO-MODIFY JAVASCRIPT DATA & APP LOGIC
+       (Edit STORE_CONFIG and PRODUCTS below to reuse for any future store!)
+       ===================================================================== -->
+  <script>
+    /**
+     * 1) STORE CONFIGURATION
+     * Change your store phone number, currency, social links, or categories right here.
+     */
+    const STORE_CONFIG = {
+      name: "MICKY TEE OUTFITS MTUMBA GRADE ONE",
+      whatsappNumber: "255700000000", // Replace with real 255XXXXXXXXX number (no + sign)
+      currency: "TSh",
+      socials: {
+        tiktok: "https://tiktok.com/@mickyteeoutfits",
+        instagram: "https://instagram.com/mickyteeoutfits",
+        x: "https://x.com/mickyteeoutfits"
+      },
+      categories: [
+        "All",
+        "Suits & Blazers",
+        "Shirts",
+        "T-Shirts",
+        "Dresses",
+        "Jeans & Trousers",
+        "Jackets & Outerwear",
+        "Accessories"
+      ]
+    };
+
+    /**
+     * 2) PRODUCTS ARRAY
+     * HOW TO USE YOUR OWN PHOTOS:
+     * Place images in a folder like ./images/suit1.jpg and simply change the `image` line below:
+     *   image: "./images/suit1.jpg",
+     * CSS `object-cover` automatically keeps every photo crisp and perfectly framed!
+     */
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Executive Navy Tailored Suit",
+        category: "Suits & Blazers",
+        price: 85000,
+        size: "L / 40",
+        condition: "10/10 Mint",
+        image: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?auto=format&fit=crop&w=800&q=85",
+        description: "Sharp structured navy blazer & matching trouser silhouette. Zero flaws, freshly steamed and ready for boardrooms or events."
+      },
+      {
+        id: 2,
+        name: "Emerald Classic Evening Dress",
+        category: "Dresses",
+        price: 38000,
+        size: "M",
+        condition: "10/10 Mint",
+        image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=800&q=85",
+        description: "Rich flowing silhouette with clean tailoring and vibrant finish. Ideal for dinners, weddings, and standout weekends."
+      },
+      {
+        id: 3,
+        name: "Crisp Oxford Button-Down Shirt",
+        category: "Shirts",
+        price: 22000,
+        size: "M / L",
+        condition: "9.5/10 Clean",
+        image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=800&q=85",
+        description: "Heavyweight breathable cotton Oxford shirt. Spotless collar and cuffs, versatile for office or casual layering."
+      },
+      {
+        id: 4,
+        name: "Essential Heavyweight Street Tee",
+        category: "T-Shirts",
+        price: 15000,
+        size: "L",
+        condition: "10/10 Mint",
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=85",
+        description: "Soft combed cotton tee with crisp neckline and clean boxy fit. Pairs effortlessly with denim or tailored trousers."
+      },
+      {
+        id: 5,
+        name: "Dark Indigo Slim Denim Jeans",
+        category: "Jeans & Trousers",
+        price: 28000,
+        size: "32 x 32",
+        condition: "9.5/10 Clean",
+        image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=800&q=85",
+        description: "Classic deep indigo wash denim with sturdy stitching and zero knee fading. Ready for everyday rotation."
+      },
+      {
+        id: 6,
+        name: "Matte Black Biker Jacket",
+        category: "Jackets & Outerwear",
+        price: 55000,
+        size: "L",
+        condition: "10/10 Mint",
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=800&q=85",
+        description: "Clean-cut moto jacket with solid zippers and smooth inner lining. Instant upgrade for evening or rainy-day outfits."
+      },
+      {
+        id: 7,
+        name: "Charcoal Double-Breasted Blazer",
+        category: "Suits & Blazers",
+        price: 65000,
+        size: "M / 38",
+        condition: "9.5/10 Clean",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=85",
+        description: "Timeless tailored cut with crisp lapel roll and smooth breathable lining. Ideal for smart-casual or formal wear."
+      },
+      {
+        id: 8,
+        name: "Minimalist Leather Weekender Bag",
+        category: "Accessories",
+        price: 42000,
+        size: "One Size",
+        condition: "9.5/10 Clean",
+        image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=800&q=85",
+        description: "Spacious, structured everyday carry bag with clean hardware and rich finish."
+      }
+    ];
+
+    /**
+     * 3) TRANSLATIONS (English & Kiswahili)
+     */
+    const I18N = {
+      en: {
+        nav_home: "Home",
+        nav_collections: "Collections",
+        nav_guide: "Grade One Guide",
+        nav_lookbook: "Lookbook",
+        nav_contact: "Contact",
+        nav_bag: "Bag",
+        hero_badge: "Grade One Mtumba • Dar es Salaam",
+        hero_title_1: "Micky Tee Outfits",
+        hero_title_2: "Sharp. Authentic. Grade One.",
+        hero_desc: "Handpicked, freshly steamed thrift luxury—tailored suits, crisp shirts, clean tees, and standout dresses curated in Dar es Salaam for people who dress with presence.",
+        hero_cta_explore: "Explore Collection",
+        hero_cta_wa: "Order on WhatsApp",
+        stat_1: "Grade One Picked",
+        stat_2: "Dar Fast Delivery",
+        stat_3: "Avg. Condition",
+        cat_eyebrow: "Handpicked Stock",
+        cat_title: "Shop Grade One Arrivals"
+      },
+      sw: {
+        nav_home: "Nyumbani",
+        nav_collections: "Mkusanyiko",
+        nav_guide: "Ubora Grade 1",
+        nav_lookbook: "Muonekano",
+        nav_contact: "Mawasiliano",
+        nav_bag: "Kikapu",
+        hero_badge: "Mtumba Grade One • Dar es Salaam",
+        hero_title_1: "Micky Tee Outfits",
+        hero_title_2: "Smart. Halisi. Grade One.",
+        hero_desc: "Nguo za mtumba zilizochaguliwa kwa umakini na kupigwa pasi—suti nadhifu, mashati safi, t-shirts na magauni ya kisasa Dar es Salaam.",
+        hero_cta_explore: "Tazama Nguo",
+        hero_cta_wa: "Agiza WhatsApp",
+        stat_1: "Imechaguliwa Grade 1",
+        stat_2: "Delivery Dar",
+        stat_3: "Hali ya Nguo",
+        cat_eyebrow: "Mzigo Mpya",
+        cat_title: "Chagua Mtumba Grade One"
+      }
+    };
+
+    // App State
+    let activeCategory = "All";
+    let searchQuery = "";
+    let sortMode = "featured";
+    let currentLang = "en";
+    let cart = [];
+
+    // Format price cleanly as TSh 25,000
+    const formatPrice = (num) => `${STORE_CONFIG.currency} ${num.toLocaleString()}`;
+
+    // =====================================================================
+    // PRELOADER (Fast ~1.55s tailored-curtain reveal)
+    // =====================================================================
+    window.addEventListener("load", () => {
+      document.getElementById("year").textContent = new Date().getFullYear();
+      document.getElementById("social-tiktok").href = STORE_CONFIG.socials.tiktok;
+      document.getElementById("social-ig").href = STORE_CONFIG.socials.instagram;
+      document.getElementById("social-x").href = STORE_CONFIG.socials.x;
+
+      const bar = document.getElementById("preloader-bar");
+      const percent = document.getElementById("preloader-percent");
+      const preloader = document.getElementById("preloader");
+
+      let p = 0;
+      const timer = setInterval(() => {
+        p += Math.floor(Math.random() * 16) + 12;
+        if (p >= 100) {
+          p = 100;
+          clearInterval(timer);
+          bar.style.width = "100%";
+          percent.textContent = "100%";
+          setTimeout(() => {
+            preloader.classList.add("curtains-open");
+            setTimeout(() => preloader.classList.add("preloader-done"), 750);
+          }, 180);
+        } else {
+          bar.style.width = p + "%";
+          percent.textContent = p + "%";
+        }
+      }, 95);
+
+      renderCategories();
+      renderProducts();
+      initScrollReveal();
+    });
+
+    // =====================================================================
+    // CATEGORY PILLS & PRODUCT GRID RENDERING
+    // =====================================================================
+    function renderCategories() {
+      const wrap = document.getElementById("category-filters");
+      wrap.innerHTML = STORE_CONFIG.categories.map((cat) => {
+        const active = cat === activeCategory;
+        return `
+          <button type="button"
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all duration-300 border ${
+              active
+                ? "bg-emerald-600 text-white border-emerald-500 shadow-emerald-glow scale-[1.03]"
+                : "bg-slate-100 dark:bg-navy-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-white/10 hover:border-emerald-400"
+            }">
+            ${cat}
+          </button>`;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeCategory = "All";
+      searchQuery = "";
+      document.getElementById("search-input").value = "";
+      sortMode = "featured";
+      document.getElementById("sort-select").value = "featured";
+      renderCategories();
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchSearch = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+      if (sortMode === "price-asc") list.sort((a, b) => a.price - b.price);
+      if (sortMode === "price-desc") list.sort((a, b) => b.price - a.price);
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("product-grid");
+      const empty = document.getElementById("empty-state");
+      const items = getFilteredProducts();
+
+      if (!items.length) {
+        grid.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      grid.innerHTML = items.map((p, i) => `
+        <article class="product-card group rounded-3xl overflow-hidden bg-slate-50 dark:bg-navy-800/80 border border-slate-200 dark:border-emerald-500/15 hover:border-emerald-400/50 shadow-sm hover:shadow-emerald-glow flex flex-col"
+                 style="animation: fadeInUp 0.45s cubic-bezier(0.22,1,0.36,1) ${i * 55}ms both;">
+          <!-- Image Container -->
+          <div class="relative aspect-[4/5] overflow-hidden bg-navy-950 cursor-pointer" onclick="openQuickModal(${p.id})">
+            <img src="${p.image}" alt="${p.name}" loading="lazy"
+                 onerror="this.src='https://placehold.co/600x750/0B1936/34D399?text=MICKY+TEE'"
+                 class="w-full h-full object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-navy-950/85 text-emerald-300 border border-emerald-400/30">
+              ${p.condition}
+            </span>
+            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/90 text-navy-900">
+              ${p.size}
+            </span>
+            <div class="absolute inset-0 bg-navy-950/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+              <span class="px-4 py-2 rounded-full bg-white text-navy-950 font-bold text-xs shadow-lg">Quick View</span>
+            </div>
+          </div>
+
+          <!-- Info -->
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">${p.category}</p>
+              <h3 class="font-display font-bold text-base text-navy-900 dark:text-white leading-snug mt-0.5 line-clamp-1">${p.name}</h3>
+              <p class="font-display font-bold text-lg text-navy-800 dark:text-emerald-300 mt-1">${formatPrice(p.price)}</p>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2 pt-1">
+              <button type="button" onclick="addToBag(${p.id})" class="col-span-4 py-2.5 rounded-xl bg-navy-900 dark:bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-600 dark:hover:bg-emerald-500 transition-all">
+                + Add to Bag
+              </button>
+              <button type="button" onclick="openDirectWhatsApp('Hello Micky Tee! Is ${p.name} (${formatPrice(p.price)}, Size ${p.size}) still available?')"
+                      title="Order on WhatsApp"
+                      class="col-span-1 rounded-xl btn-whatsapp flex items-center justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2z"/></svg>
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // Add keyframe cleanly for card entrances
+    const dynStyle = document.createElement("style");
+    dynStyle.textContent = `@keyframes fadeInUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }`;
+    document.head.appendChild(dynStyle);
+
+    // Search & Sort Listeners
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+    document.getElementById("sort-select").addEventListener("change", (e) => {
+      sortMode = e.target.value;
+      renderProducts();
+    });
+
+    // =====================================================================
+    // SHOPPING BAG / WHATSAPP CHECKOUT
+    // =====================================================================
+    function addToBag(id) {
+      const product = PRODUCTS.find((x) => x.id === id);
+      if (!product) return;
+      const existing = cart.find((x) => x.id === id);
+      if (existing) existing.qty++;
+      else cart.push({ ...product, qty: 1 });
+      updateBagUI();
+      showToast(`Added "${product.name}" to your bag`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find((x) => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter((x) => x.id !== id);
+      updateBagUI();
+    }
+
+    function updateBagUI() {
+      const totalCount = cart.reduce((s, x) => s + x.qty, 0);
+      const subtotal = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      document.getElementById("bag-count").textContent = totalCount;
+      document.getElementById("bag-subtotal").textContent = formatPrice(subtotal);
+
+      const container = document.getElementById("bag-items");
+      if (!cart.length) {
+        container.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Your bag is empty. Add your favorite Grade One pieces!</div>`;
+        return;
+      }
+
+      container.innerHTML = cart.map((item) => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-slate-100 dark:bg-navy-800/80 border border-slate-200 dark:border-white/5">
+          <img src="${item.image}" alt="${item.name}" class="w-16 h-20 object-cover rounded-xl shrink-0" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-display font-bold text-sm text-navy-900 dark:text-white truncate">${item.name}</h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${item.size} • ${formatPrice(item.price)}</p>
+            <div class="flex items-center gap-2 mt-2">
+              <button type="button" onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-slate-200 dark:bg-navy-700 font-bold text-xs">−</button>
+              <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+              <button type="button" onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 font-bold text-xs">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    const bagDrawer = document.getElementById("bag-drawer");
+    const bagOverlay = document.getElementById("bag-overlay");
+    const toggleBag = (open) => {
+      bagDrawer.classList.toggle("translate-x-full", !open);
+      bagOverlay.classList.toggle("hidden", !open);
+    };
+    document.getElementById("bag-open-btn").addEventListener("click", () => { updateBagUI(); toggleBag(true); });
+    document.getElementById("bag-close-btn").addEventListener("click", () => toggleBag(false));
+    bagOverlay.addEventListener("click", () => toggleBag(false));
+
+    document.getElementById("send-bag-wa").addEventListener("click", () => {
+      if (!cart.length) { showToast("Add at least one item first!"); return; }
+      const lines = cart.map((i) => `• ${i.name} (Size ${i.size}) x${i.qty} = ${formatPrice(i.price * i.qty)}`).join("\n");
+      const total = cart.reduce((s, x) => s + x.price * x.qty, 0);
+      openDirectWhatsApp(`Hello ${STORE_CONFIG.name}! I'd like to order:\n\n${lines}\n\nTotal: ${formatPrice(total)}`);
+    });
+
+    function openDirectWhatsApp(message) {
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // =====================================================================
+    // QUICK VIEW MODAL
+    // =====================================================================
+    const quickModal = document.getElementById("quick-modal");
+    function openQuickModal(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      document.getElementById("modal-img").src = p.image;
+      document.getElementById("modal-condition").textContent = p.condition;
+      document.getElementById("modal-category").textContent = p.category;
+      document.getElementById("modal-title").textContent = p.name;
+      document.getElementById("modal-price").textContent = formatPrice(p.price);
+      document.getElementById("modal-desc").textContent = p.description;
+      document.getElementById("modal-size").textContent = p.size;
+      document.getElementById("modal-add-btn").onclick = () => { addToBag(p.id); closeQuickModal(); };
+      document.getElementById("modal-wa-btn").onclick = () => openDirectWhatsApp(`Hello Micky Tee! I want to buy ${p.name} (${formatPrice(p.price)}, Size ${p.size}).`);
+      quickModal.classList.remove("hidden");
+      quickModal.classList.add("flex");
+    }
+    function closeQuickModal() {
+      quickModal.classList.add("hidden");
+      quickModal.classList.remove("flex");
+    }
+    quickModal.addEventListener("click", (e) => { if (e.target === quickModal) closeQuickModal(); });
+
+    // =====================================================================
+    // THEME, LANGUAGE, MOBILE MENU, TOAST & SCROLL REVEAL
+    // =====================================================================
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    document.getElementById("lang-toggle").addEventListener("click", (e) => {
+      currentLang = currentLang === "en" ? "sw" : "en";
+      e.target.textContent = currentLang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+      });
+      showToast(currentLang === "sw" ? "Lugha imebadilishwa: Kiswahili" : "Language switched: English");
+    });
+
+    const mobileMenu = document.getElementById("mobile-menu");
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+    document.querySelectorAll(".mobile-nav-link").forEach((link) => link.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-4");
+      t.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        t.classList.add("opacity-0", "translate-y-4");
+        t.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function initScrollReveal() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.14 });
+      document.querySelectorAll(".reveal, .reveal-left, .reveal-right, .reveal-scale").forEach((el) => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
